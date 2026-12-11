@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elo Solidário</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10231C;--mint:#DDF1E4;--green:#0E7A5F;--pink:#FF6B8B;--sun:#FFD84D;--sky:#8FD3FF;--paper:#FBFFFC}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-columns:230px 1fr;min-height:100vh;font:16px/1.5 "DM Sans",system-ui,sans-serif;background:var(--mint);color:var(--ink)}
+body.out{grid-template-columns:1fr}body.out #side{display:none}
+h1,h2,h3{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:800;margin:0;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:2.2rem}h2{font-size:1.25rem;margin-bottom:.8rem}
+#side{background:var(--green);color:#fff;padding:1.4rem 1rem;display:flex;flex-direction:column;gap:.3rem;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:.6rem;align-items:center;font:800 1.3rem/1.05 "Bricolage Grotesque",sans-serif;margin-bottom:1.5rem}
+#side a{color:#fff;text-decoration:none;padding:.6rem .9rem;border-radius:999px 0 0 999px;margin-right:-1rem;font-weight:700}
+#side a.on{background:var(--mint);color:var(--ink)}
+.me{margin-top:auto;display:flex;flex-direction:column;gap:.3rem}.me small{opacity:.8}
+main{padding:2rem clamp(1rem,3vw,2.5rem);max-width:1150px;width:100%}
+.box{background:var(--paper);border:2px solid var(--ink);border-radius:22px 6px 22px 6px;box-shadow:5px 5px 0 var(--ink);padding:1.1rem}
+.g{display:grid;gap:1.3rem;margin-top:1.3rem}.cols{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.sun{background:var(--sun)}.sky{background:var(--sky)}.pk{background:var(--pink)}
+.big{font:800 2rem/1 "Bricolage Grotesque",sans-serif}.hero .big{font-size:3rem}
+button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--sun);color:var(--ink);padding:.4rem 1.1rem;border-radius:999px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+button:active{transform:translate(2px,2px);box-shadow:none}button:disabled{opacity:.5;cursor:not-allowed}
+button.sec{background:#fff}button.del{background:var(--pink)}button.ghost{background:transparent;color:#fff;border-color:#fff;box-shadow:none}
+input,select,textarea{font:inherit;width:100%;padding:.45rem .7rem;border:2px solid var(--ink);border-radius:12px;background:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}label{display:block;font-weight:700;margin:.7rem 0 .2rem}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0}.tools input,.tools select{width:auto;flex:1;min-width:150px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem;border-bottom:2px solid var(--mint)}th{font-family:"Bricolage Grotesque",sans-serif}
+.scroll{overflow-x:auto}.pill{display:inline-block;padding:0 .7rem;border:2px solid var(--ink);border-radius:99px;font-size:.8rem;font-weight:700;background:var(--sun)}.pill.encerrada{background:#ddd}
+.bar{height:14px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:.2rem 0 .8rem}.bar i{display:block;height:100%;background:var(--pink)}
+.card{display:flex;flex-direction:column;gap:.5rem}.card .row{display:flex;gap:1rem}.acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+.term{flex:none;width:24px;height:120px;border:2px solid var(--ink);border-radius:14px;background:#fff;position:relative;overflow:hidden}.term i{position:absolute;bottom:0;left:0;right:0;background:var(--pink)}
+.dia{flex:none;background:var(--sky);border:2px solid var(--ink);border-radius:12px;padding:.2rem .7rem;text-align:center;font:800 1.4rem/1 "Bricolage Grotesque",sans-serif;height:fit-content}.dia small{display:block;font:700 .75rem "DM Sans",sans-serif}
+.donut{width:130px;height:130px;border-radius:50%;border:2px solid var(--ink);position:relative;flex:none}.donut::after{content:"";position:absolute;inset:30px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.leg{display:flex;gap:1rem;align-items:center}.leg span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--c);margin-right:.4rem}
+.bars{display:flex;align-items:flex-end;gap:.6rem;height:150px}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.8rem}.bars i{width:100%;background:var(--green);border:2px solid var(--ink);border-radius:8px 8px 0 0}
+.rank{margin:0;padding-left:1.3rem}.rank li{padding:.2rem 0}.vazio{text-align:center;padding:2rem}
+.login{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}.login>div:first-child{background:var(--green);color:#fff;padding:3rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;overflow:hidden;position:relative}
+.login h1{font-size:clamp(2.4rem,5vw,4rem)}.login>div:last-child{display:grid;place-items:center;padding:1.5rem}.blob{position:absolute;border:2px solid var(--ink);border-radius:50%}
+#msg{position:fixed;bottom:1rem;right:1rem;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:14px;display:none;z-index:9}#msg.err{background:var(--pink);color:var(--ink);border:2px solid var(--ink)}
+dialog{border:2px solid var(--ink);border-radius:22px 6px 22px 6px;box-shadow:6px 6px 0 var(--ink);width:min(460px,92vw);background:var(--paper)}dialog::backdrop{background:#10231C99}
+@media(max-width:800px){body{grid-template-columns:1fr}#side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}#side a{margin:0;border-radius:99px}.me{margin:0;flex-direction:row;align-items:center}.login{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<aside id="side"></aside><main id="app"></main><div id="msg" role="status"></div><dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s);let tok=localStorage.getItem('t'),papel=localStorage.getItem('p'),nome=localStorage.getItem('n')||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],COR={dinheiro:'#0E7A5F',alimentos:'#FFD84D',roupas:'#FF6B8B',outros:'#8FD3FF'};
+const LOGO='<svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#FFD84D" stroke-width="4"><circle cx="13" cy="19" r="9"/><circle cx="25" cy="19" r="9" stroke="#FF6B8B"/></svg>';
+function toast(t,err){const m=$('#msg');m.textContent=t;m.className=err?'err':'';m.style.display='block';setTimeout(()=>m.style.display='none',3500)}
+async function api(m,u,b){const r=await fetch('/api/'+u,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status==401&&!u.startsWith('auth'))sair();throw new Error(j.erro||'Erro')}return j}
+function sair(){localStorage.clear();tok=papel=null;nome='';location.hash='#/login';render()}
+const TIPOS=['dinheiro','alimentos','roupas','outros'],dia=s=>{const[y,m,d]=s.split('-');return`<div class="dia">${d}<small>${MES[m-1]}</small></div>`};
+const CFG={
+ campanhas:{t:'Campanhas',nome:'campanha',card:r=>{const p=Math.min(100,r.arrecadado/r.meta*100);return`<div class="row"><div class="term"><i style="height:${p}%"></i></div><div><span class="pill ${r.status}">${r.status}</span><h3>${esc(r.titulo)}</h3><p>${esc(r.descricao)}</p><b>${money(r.arrecadado)}</b> de ${money(r.meta)} (${p.toFixed(0)}%)<br>${r.inscritos} voluntário(s)</div></div>`},
+  extra:r=>`<button data-p="campanhas/${r.id}/participar">Quero ajudar</button>`,flt:['status',['ativa','encerrada']],
+  form:[['titulo','Título','text'],['descricao','Descrição','textarea'],['meta','Meta (R$)','number'],['status','Status',['ativa','encerrada']]]},
+ doacoes:{t:'Doações',cols:[['doador','Doador'],['campanha','Campanha'],['tipo','Tipo'],['valor','Valor',money],['data','Data',s=>s.split('-').reverse().join('/')]],flt:['tipo',TIPOS],
+  form:[['campanha_id','Campanha','ref'],['doador','Doador','text'],['tipo','Tipo',TIPOS],['valor','Valor (R$)','number'],['data','Data','date']]},
+ atividades:{t:'Atividades',card:r=>{const f=r.inscritos>=r.vagas;return`<div class="row">${dia(r.data)}<div><h3>${esc(r.titulo)}</h3><p>${esc(r.local||'Local a definir')}<br>Campanha: ${esc(r.campanha)}</p><b>${r.inscritos}/${r.vagas}</b> vagas preenchidas${f?' (esgotado)':''}</div></div>`},
+  extra:r=>`<button data-p="atividades/${r.id}/participar" ${r.inscritos>=r.vagas?'disabled':''}>${r.inscritos>=r.vagas?'Sem vagas':'Participar'}</button>`,flt:null,
+  form:[['campanha_id','Campanha','ref'],['titulo','Título','text'],['local','Local','text'],['data','Data','date'],['vagas','Vagas','number']]},
+ voluntarios:{t:'Voluntários',cols:[['nome','Nome'],['email','E-mail'],['telefone','Telefone'],['habilidades','Habilidades']],flt:null,
+  form:[['nome','Nome','text'],['email','E-mail','email'],['telefone','Telefone','text'],['habilidades','Habilidades','text']]}};
+let st={page:1,q:'',f:''};
+function render(){
+ const h=location.hash.slice(2)||'dashboard';document.body.className=tok?'':'out';
+ if(!tok){$('#side').innerHTML='';return login()}
+ $('#side').innerHTML=`<div class="logo">${LOGO}<span>Elo<br>Solidário</span></div><a href="#/dashboard" class="${h=='dashboard'?'on':''}">Painel</a>`+Object.keys(CFG).map(k=>`<a href="#/${k}" class="${h==k?'on':''}">${CFG[k].t}</a>`).join('')+`<div class="me"><b>${esc(nome)}</b><small>${papel=='admin'?'Administrador':'Voluntário'}</small><button id="sair" class="ghost">Sair</button></div>`;
+ $('#sair').onclick=sair;if(h=='dashboard')return dash();if(CFG[h])return lista(h);
+}
+function login(){
+ $('#app').innerHTML=`<div class="login"><div><span class="blob" style="width:260px;height:260px;right:-70px;top:-60px;background:var(--sun)"></span><span class="blob" style="width:180px;height:180px;right:90px;bottom:-60px;background:var(--pink)"></span><div style="position:relative">${LOGO}<h1>Quem doa se liga a quem precisa.</h1><p style="max-width:34ch">Campanhas, doações e voluntários da sua ONG em um só lugar.</p></div></div>
+ <div><form id="f" class="box" style="width:min(380px,100%)"><h2>Entrar</h2><label>Nome (apenas para criar conta)</label><input id="nome" autocomplete="name"><label>E-mail</label><input id="email" type="email" required><label>Senha</label><input id="senha" type="password" required minlength="6"><p><button>Entrar</button> <button type="button" class="sec" id="reg">Criar conta</button></p></form></div></div>`;
+ const d=()=>({nome:$('#nome').value,email:$('#email').value,senha:$('#senha').value});
+ $('#f').onsubmit=async e=>{e.preventDefault();try{const r=await api('POST','auth/login',d());tok=r.token;papel=r.papel;nome=r.nome;localStorage.setItem('t',tok);localStorage.setItem('p',papel);localStorage.setItem('n',nome);location.hash='#/dashboard';render()}catch(x){toast(x.message,1)}};
+ $('#reg').onclick=async()=>{try{await api('POST','auth/register',d());toast('Conta criada. Agora é só entrar.')}catch(x){toast(x.message,1)}};
+}
+async function dash(){
+ const d=await api('GET','dashboard'),t=d.totais,tot=d.por_tipo.reduce((a,x)=>a+x.total,0)||1,hr=new Date().getHours();let acc=0;
+ const cg=d.por_tipo.map(x=>{const a=acc/tot*100;acc+=x.total;return`${COR[x.tipo]} ${a}% ${acc/tot*100}%`}).join(',')||'#fff 0 100%',mx=Math.max(1,...d.por_mes.map(x=>x.total));
+ $('#app').innerHTML=`<h1>${hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite'}, ${esc(nome.split(' ')[0])}</h1><p>Veja como estão as campanhas hoje.</p>
+ <div class="g cols"><div class="box sun hero"><div>Total arrecadado</div><div class="big">${money(t.arrecadado)}</div></div>
+ <div class="box sky"><div>Campanhas ativas</div><div class="big">${t.campanhas}</div></div><div class="box pk"><div>Doações recebidas</div><div class="big">${t.doacoes}</div></div><div class="box"><div>Voluntários</div><div class="big">${t.voluntarios}</div></div></div>
+ <div class="g cols"><div class="box"><h2>Metas das campanhas</h2>${d.campanhas.map(c=>`<div>${esc(c.titulo)}: ${money(c.arrecadado)} de ${money(c.meta)}</div><div class="bar"><i style="width:${Math.min(100,c.arrecadado/c.meta*100)}%"></i></div>`).join('')}</div>
+ <div class="box"><h2>Doações por tipo</h2><div class="leg"><div class="donut" style="background:conic-gradient(${cg})"></div><div>${d.por_tipo.map(x=>`<div><span style="--c:${COR[x.tipo]}">${x.tipo}</span> ${money(x.total)}</div>`).join('')}</div></div></div>
+ <div class="box"><h2>Arrecadação por mês</h2><div class="bars">${d.por_mes.map(x=>`<div>${money(x.total).replace(',00','')}<i style="height:${x.total/mx*100*.75}%"></i>${MES[+x.mes.slice(5)-1]}</div>`).join('')}</div></div>
+ <div class="box"><h2>Maiores doadores</h2><ol class="rank">${d.top_doadores.map(x=>`<li>${esc(x.doador)} (${money(x.total)})</li>`).join('')}</ol></div>
+ <div class="box"><h2>Próximas atividades</h2>${d.atividades.map(a=>`<div class="leg" style="margin-bottom:.6rem">${dia(a.data)}<div><b>${esc(a.titulo)}</b><br>${a.inscritos}/${a.vagas} vagas</div></div>`).join('')||'Nenhuma atividade marcada.'}</div></div>`;
+}
+async function lista(k){
+ const c=CFG[k],adm=papel=='admin',qs=new URLSearchParams({page:st.page,q:st.q,limit:c.card?6:10});if(st.f&&c.flt)qs.set(c.flt[0],st.f);
+ const r=await api('GET',k+'?'+qs),acts=x=>`${c.extra?c.extra(x):''}${adm?` <button class="sec" data-e="${x.id}">Editar</button> <button class="del" data-d="${x.id}">Excluir</button>`:''}`;
+ const corpo=!r.data.length?`<div class="box vazio">Nada por aqui ainda.${adm?' Use o botão Novo para cadastrar o primeiro.':''}</div>`:c.card?`<div class="g cols">${r.data.map(x=>`<div class="box card">${c.card(x)}<div class="acts">${acts(x)}</div></div>`).join('')}</div>`
+  :`<div class="box scroll"><table><tr>${c.cols.map(x=>`<th>${x[1]}</th>`).join('')}<th></th></tr>${r.data.map(x=>`<tr>${c.cols.map(([f,,fn])=>`<td>${esc(fn?fn(x[f]):x[f])}</td>`).join('')}<td>${acts(x)}</td></tr>`).join('')}</table></div>`;
+ $('#app').innerHTML=`<h1>${c.t}</h1><div class="tools"><input id="q" placeholder="Buscar" aria-label="Buscar" value="${esc(st.q)}">${c.flt?`<select id="fl" aria-label="Filtrar"><option value="">Todos</option>${c.flt[1].map(o=>`<option ${st.f==o?'selected':''}>${o}</option>`)}</select>`:''}${adm?'<button id="novo">Novo</button>':''}${k=='doacoes'?'<button class="sec" id="csv">Exportar CSV</button>':''}</div>${corpo}
+ <p><button class="sec" id="ant" ${r.page<2?'disabled':''}>Anterior</button> Página ${r.page} de ${r.pages} (${r.total} registros) <button class="sec" id="prox" ${r.page>=r.pages?'disabled':''}>Próxima</button></p>`;
+ let tm;$('#q').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value;st.page=1;lista(k)},300)};
+ if($('#fl'))$('#fl').onchange=e=>{st.f=e.target.value;st.page=1;lista(k)};
+ $('#ant').onclick=()=>{st.page--;lista(k)};$('#prox').onclick=()=>{st.page++;lista(k)};if($('#novo'))$('#novo').onclick=()=>form(k);
+ if($('#csv'))$('#csv').onclick=()=>{const l=[['doador','campanha','tipo','valor','data'].join(';'),...r.data.map(x=>[x.doador,x.campanha,x.tipo,x.valor,x.data].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';'))];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+l.join('\n')],{type:'text/csv'}));a.download='doacoes.csv';a.click()};
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>form(k,r.data.find(x=>x.id==b.dataset.e)));
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir este registro?'))try{await api('DELETE',k+'/'+b.dataset.d);toast('Excluído');lista(k)}catch(x){toast(x.message,1)}});
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{try{await api('POST',b.dataset.p);toast('Inscrição confirmada!');lista(k)}catch(x){toast(x.message,1)}});
+}
+async function form(k,row){
+ const c=CFG[k],camps=c.form.some(f=>f[2]=='ref')?(await api('GET','campanhas?limit=50')).data:[];
+ const inp=([f,l,t])=>{const v=row?row[f]??'':(t=='date'?new Date().toISOString().slice(0,10):'');
+  if(t=='textarea')return`<label>${l}</label><textarea name="${f}" rows="3">${esc(v)}</textarea>`;
+  if(t=='ref')return`<label>${l}</label><select name="${f}">${camps.map(x=>`<option value="${x.id}" ${x.id==v?'selected':''}>${esc(x.titulo)}</option>`)}</select>`;
+  if(Array.isArray(t))return`<label>${l}</label><select name="${f}">${t.map(o=>`<option ${o==v?'selected':''}>${o}</option>`)}</select>`;
+  return`<label>${l}</label><input name="${f}" type="${t}" step="any" value="${esc(v)}">`};
+ $('#dlg').innerHTML=`<form><h2>${row?'Editar':'Novo'} registro</h2>${c.form.map(inp).join('')}<p><button>Salvar</button> <button type="button" class="sec" id="x">Cancelar</button></p></form>`;$('#dlg').showModal();
+ $('#x').onclick=()=>$('#dlg').close();
+ $('#dlg form').onsubmit=async e=>{e.preventDefault();try{await api(row?'PUT':'POST',k+(row?'/'+row.id:''),Object.fromEntries(new FormData(e.target)));$('#dlg').close();toast('Salvo com sucesso');lista(k)}catch(x){toast(x.message,1)}};
+}
+addEventListener('hashchange',()=>{st={page:1,q:'',f:''};render()});render();
+</script></body></html>
